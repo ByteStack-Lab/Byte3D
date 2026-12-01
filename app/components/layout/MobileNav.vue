@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Category } from '~/types/api'
 
-defineProps<{ categories: Category[] }>()
+defineProps<{ categories: Category[], showLamps?: boolean }>()
 const { t } = useLocale()
 const open = defineModel<boolean>('open', { required: true })
 const search = defineModel<string>('search', { default: '' })
@@ -60,6 +60,7 @@ useDialog(panel, open, () => { open.value = false })
           <nav class="mt-6" :aria-label="t('nav.mobile')">
             <ul class="space-y-1 text-lg font-medium">
               <li><NuxtLink to="/shop" class="flex min-h-12 items-center rounded-md px-3 hover:bg-surface-2">{{ t('nav.shopAll') }}</NuxtLink></li>
+              <li v-if="showLamps"><NuxtLink to="/lamps" class="flex min-h-12 items-center rounded-md px-3 hover:bg-surface-2">{{ t('nav.lamps') }}</NuxtLink></li>
               <li><NuxtLink to="/custom-keyring" class="flex min-h-12 items-center rounded-md px-3 hover:bg-surface-2">{{ t('nav.customKeyring') }}</NuxtLink></li>
               <li><NuxtLink to="/custom-order" class="flex min-h-12 items-center rounded-md px-3 hover:bg-surface-2">{{ t('nav.customOrder') }}</NuxtLink></li>
               <li><NuxtLink to="/track" class="flex min-h-12 items-center rounded-md px-3 hover:bg-surface-2">{{ t('nav.track') }}</NuxtLink></li>

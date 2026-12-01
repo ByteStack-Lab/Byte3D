@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const { data: categories } = await useCategories()
+const { data: lampTypes } = await useLampTypes()
 const { t } = useLocale()
 const route = useRoute()
 const router = useRouter()
@@ -96,6 +97,9 @@ const linkClass = 'rounded-md px-3 py-2 text-sm font-medium text-muted transitio
           </Transition>
         </div>
 
+        <!-- Hidden until the shop has at least one lamp type. -->
+        <NuxtLink v-if="lampTypes?.data.length" to="/lamps" :class="linkClass" active-class="!text-text">{{ t('nav.lamps') }}</NuxtLink>
+
         <NuxtLink to="/custom-keyring" :class="linkClass" active-class="!text-text">{{ t('nav.customKeyring') }}</NuxtLink>
         <NuxtLink to="/custom-order" :class="linkClass" active-class="!text-text">{{ t('nav.customOrder') }}</NuxtLink>
       </nav>
@@ -136,6 +140,6 @@ const linkClass = 'rounded-md px-3 py-2 text-sm font-medium text-muted transitio
       </div>
     </div>
 
-    <LayoutMobileNav v-model:open="menuOpen" v-model:search="search" :categories="categories?.data ?? []" @search="submitSearch" />
+    <LayoutMobileNav v-model:open="menuOpen" v-model:search="search" :categories="categories?.data ?? []" :show-lamps="!!lampTypes?.data.length" @search="submitSearch" />
   </header>
 </template>

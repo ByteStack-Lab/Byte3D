@@ -3,10 +3,10 @@ import type { Paginated, ProductCard, ProductFilters } from '~/types/api'
 import type { FilterState } from '~/composables/useShopQuery'
 import type { Chip } from './ActiveFilters.vue'
 
-const props = defineProps<{ lockedCategory?: string }>()
+const props = defineProps<{ lockedCategory?: string, lockedLampType?: string }>()
 const { t } = useLocale()
 
-const { query, apiQuery, filterState, page, sort, update, applyFilters, clearAll } = useShopQuery(() => props.lockedCategory)
+const { query, apiQuery, filterState, page, sort, update, applyFilters, clearAll } = useShopQuery(() => props.lockedCategory, () => props.lockedLampType)
 
 const filtersParams = computed(() => (props.lockedCategory ? { category: props.lockedCategory } : {}))
 const { data: filtersData } = await useApi<{ data: ProductFilters }>('/products/filters', {

@@ -1,9 +1,17 @@
-import type { Category, PublicSettings } from '~/types/api'
+import type { Category, LampType, PublicSettings } from '~/types/api'
 
 /** Shared, cached store data (header, footer, product pages). Same key → one request per page load. */
 export function useCategories() {
   return useApi<{ data: Category[] }>('/categories', { key: 'categories', cache: true })
 }
+
+/** The lamp types for the Lamps menu and pages (empty list = no Lamps menu). */
+export function useLampTypes() {
+  return useApi<{ data: LampType[] }>('/lamp-types', { key: 'lamp-types', cache: true })
+}
+
+/** Every lamp lives in this category (made by the API), so the shop view can lock to it. */
+export const LAMP_CATEGORY = 'lamps'
 
 export function useSettings() {
   return useApi<{ data: PublicSettings }>('/settings/public', { key: 'settings', cache: true })

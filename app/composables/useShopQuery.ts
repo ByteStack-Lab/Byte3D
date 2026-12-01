@@ -39,7 +39,7 @@ const toPaisa = (taka: string) => (taka && Number(taka) > 0 ? String(Math.round(
  * Shop state lives in the URL query (shareable, crawlable). `locked` fixes the category
  * (category pages) so the category filter is hidden and never leaks into the URL.
  */
-export function useShopQuery(locked?: MaybeRefOrGetter<string | undefined>) {
+export function useShopQuery(locked?: MaybeRefOrGetter<string | undefined>, lockedLampType?: MaybeRefOrGetter<string | undefined>) {
   const route = useRoute()
   const router = useRouter()
 
@@ -68,6 +68,8 @@ export function useShopQuery(locked?: MaybeRefOrGetter<string | undefined>) {
       if (v) out[k] = v
     }
     if (lockedCategory) out.category = lockedCategory
+    const lampType = toValue(lockedLampType)
+    if (lampType) out.lamp_type = lampType
     return out
   })
 

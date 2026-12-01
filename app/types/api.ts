@@ -16,6 +16,15 @@ export interface Category {
   product_count: number
 }
 
+export interface LampType {
+  id: number
+  slug: string
+  name: string
+  description: string
+  image: ApiImage
+  product_count: number
+}
+
 export type ProductBadge = 'new' | 'customizable' | 'sale'
 
 export interface ProductCard {
@@ -23,6 +32,8 @@ export interface ProductCard {
   slug: string
   name: string
   category: { slug: string, name: string }
+  /** Set on lamps (table lamp, moon lamp…); null on every other product. */
+  lamp_type: { slug: string, name: string } | null
   price: number
   compare_at_price: number | null
   price_range: { min: number, max: number } | null
@@ -68,6 +79,8 @@ export interface ProductDetail extends ProductCard {
   variants: ProductVariant[]
   customization_schema: CustomizationField[]
   dimensions: string | null
+  /** Labelled lamp details (power, light colours…), built by the API; empty for non-lamps. */
+  lamp_specs: { key: string, label: string, value: string }[]
   production_days: { min: number, max: number } | null
   related: ProductCard[]
   seo: { title: string, description: string }

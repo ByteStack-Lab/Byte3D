@@ -1,6 +1,7 @@
 <script setup lang="ts">
 const { data: settings } = await useSettings()
 const { data: categories } = await useCategories()
+const { data: lampTypes } = await useLampTypes()
 const { t } = useLocale()
 
 const s = computed(() => settings.value?.data)
@@ -39,6 +40,7 @@ const socials = computed(() => [
         <h2 class="text-sm font-semibold uppercase tracking-wider text-text">{{ t('footer.shop') }}</h2>
         <ul class="mt-4 space-y-2.5 text-sm text-muted">
           <li><NuxtLink to="/shop" class="transition hover:text-accent">{{ t('footer.allProducts') }}</NuxtLink></li>
+          <li v-if="lampTypes?.data.length"><NuxtLink to="/lamps" class="transition hover:text-accent">{{ t('nav.lamps') }}</NuxtLink></li>
           <li v-for="c in categories?.data.slice(0, 6)" :key="c.slug">
             <NuxtLink :to="`/categories/${c.slug}`" class="transition hover:text-accent">{{ c.name }}</NuxtLink>
           </li>

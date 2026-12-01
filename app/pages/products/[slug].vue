@@ -102,6 +102,7 @@ const tel = computed(() => `tel:${phone.value.replace(/[^+\d]/g, '')}`)
 
 const specs = computed(() => [
   product.value.dimensions && { label: t('product.dimensions'), value: product.value.dimensions },
+  ...product.value.lamp_specs.map(s => ({ label: s.label, value: s.value })),
   variant.value.material && { label: t('filter.material'), value: variant.value.material },
   variant.value.color && { label: t('filter.color'), value: variant.value.color },
   variant.value.size && { label: t('product.size'), value: variant.value.size },
